@@ -41,15 +41,15 @@ jobs:
     environment: release
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
 
       - name: Set up Go
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v5.6.0
         with:
           go-version-file: go.mod
 
       - name: Install Helm
-        uses: azure/setup-helm@v4
+        uses: azure/setup-helm@v4.3.1
 
       - name: Derive VERSION and pre-release flag
         id: meta
@@ -63,7 +63,7 @@ jobs:
           fi
 
       - name: Install cosign
-        uses: sigstore/cosign-installer@v3
+        uses: sigstore/cosign-installer@v3.9.1
 
       - name: Validate manifest and prepare chart packages and checksums
         env:
@@ -92,7 +92,7 @@ jobs:
 
       - name: Create deps app token
         id: deps-app
-        uses: actions/create-github-app-token@v2
+        uses: actions/create-github-app-token@v2.2.2
         with:
           app-id: ${{ vars.PODPLANE_DEPS_APP_ID }}
           private-key: ${{ secrets.PODPLANE_DEPS_APP_PRIVATE_KEY }}
