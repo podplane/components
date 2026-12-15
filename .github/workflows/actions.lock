@@ -13,7 +13,7 @@ workflows:
         - 'actions/create-github-app-token@v2.2.2'
         - 'actions/setup-go@v5.6.0'
         - 'azure/setup-helm@v4.3.1'
-        - 'sigstore/cosign-installer@v3.9.1'
+        - 'sigstore/cosign-installer@v4.1.4'
 dependencies:
     'actions/checkout@v4.4.0':
         ref: 'v4.4.0'
@@ -40,8 +40,8 @@ dependencies:
         commit: 'sha1-5fa07d19c267d19e29f4341f10fdf7f516375038'
         owner_id: 9919
         repo_id: 1217640442
-    'sigstore/cosign-installer@v3.9.1':
-        ref: 'v3.9.1'
-        commit: 'sha1-398d4b0eeef1380460a10c8013a76f728fb906ac'
+    'sigstore/cosign-installer@v4.1.4':
+        ref: 'v4.1.4'
+        commit: 'sha1-881c63bd87e38389154debd8331404ce7ca8a3ab'
         owner_id: 71096353
         repo_id: 351211695
