@@ -28,7 +28,7 @@ jobs:
             go.sum
             tests/go.sum
       - name: Install Helm
-        uses: azure/setup-helm@v4.3.1
+        uses: azure/setup-helm@v5.1.0
       - name: Install kubeconform
         run: go install github.com/yannh/kubeconform/cmd/kubeconform@v0.8.0
       - name: Check formatting, lint, validate, and test
