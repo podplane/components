@@ -63,7 +63,7 @@ jobs:
           fi
 
       - name: Install cosign
-        uses: sigstore/cosign-installer@v3.9.1
+        uses: sigstore/cosign-installer@v4.1.4
 
       - name: Validate manifest and prepare chart packages and checksums
         env:
