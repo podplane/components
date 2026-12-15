@@ -4,9 +4,10 @@
 
 name: ci
 on:
-  # Tag pushes run CI through the release workflow instead.
   push:
-    branches: ['**']
+    branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
   workflow_call: {}
 permissions:
@@ -17,6 +18,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4.4.0
+        with:
+          persist-credentials: false
       - name: Set up Go
         uses: actions/setup-go@v5.6.0
         with:
@@ -30,3 +33,15 @@ jobs:
         run: go install github.com/yannh/kubeconform/cmd/kubeconform@v0.8.0
       - name: Check formatting, lint, validate, and test
         run: make ci
+
+  # Fails if actions.lock is missing an action, or a locked commit can't be
+  # verified upstream
+  verify_actions_lock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4.4.0
+        with:
+          persist-credentials: false
+
+      - uses: github/gh-actions-lock@verify/v0.5.1

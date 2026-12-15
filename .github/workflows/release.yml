@@ -33,7 +33,7 @@ jobs:
   ci:
     permissions:
       contents: read
-    uses: ./.github/workflows/ci.yml
+    uses: ./.github/workflows/ci.yaml # zizmor: ignore[self-repository]
 
   release:
     needs: ci
