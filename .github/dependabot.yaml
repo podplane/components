@@ -28,28 +28,3 @@ updates:
     groups:
       gomod:
         update-types: [minor, patch]
-  - package-ecosystem: helm
-    directories:
-      - /charts/cilium
-      - /charts/cluster-autoscaler
-      - /charts/coredns
-      - /charts/csi-aws-ebs
-      - /charts/csi-openebs-lvm
-      - /charts/envoy-gateway-crds
-      - /charts/fluxcd
-      - /charts/metrics-server
-      - /charts/node-problem-detector
-      - /charts/secrets-store-csi-driver
-      - /charts/secrets-store-csi-provider-aws
-      - /charts/secrets-store-csi-provider-openbao
-      - /charts/secrets-store-csi-provider-vault
-      - /charts/snapshot
-      - /charts/sourcegateway
-      - /charts/zot-registry
-    schedule:
-      interval: weekly
-    cooldown:
-      default-days: 7
-    groups:
-      helm:
-        update-types: [minor, patch]
