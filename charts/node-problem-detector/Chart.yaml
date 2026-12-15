@@ -10,5 +10,5 @@ version: "1.0.0"
 appVersion: "v1.35.1" # https://github.com/kubernetes/node-problem-detector/releases
 dependencies:
   - name: node-problem-detector
-    version: "2.4.1"
+    version: 2.4.2
     repository: "oci://ghcr.io/deliveryhero/helm-charts"

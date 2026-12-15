@@ -10,5 +10,5 @@ version: "1.0.0"
 appVersion: "0.8.1" # https://github.com/kubernetes-sigs/metrics-server/releases
 dependencies:
   - name: metrics-server
-    version: "3.13.1"
+    version: 3.14.0
     repository: "https://kubernetes-sigs.github.io/metrics-server"
