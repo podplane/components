@@ -22,8 +22,7 @@ on:
       - 'v*'
 
 permissions:
-  contents: write
-  id-token: write
+  contents: read
 
 concurrency:
   group: release-${{ github.ref }}
@@ -39,14 +38,23 @@ jobs:
     needs: ci
     runs-on: ubuntu-latest
     environment: release
+    permissions:
+      # Creates the release
+      contents: write
+      # Signs the checksums keyless with cosign
+      id-token: write
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up Go
         uses: actions/setup-go@v7.1.0
         with:
           go-version-file: go.mod
+          # A poisoned cache from another branch must not reach a release
+          cache: false
 
       - name: Install Helm
         uses: azure/setup-helm@v5.1.0
@@ -98,6 +106,8 @@ jobs:
           private-key: ${{ secrets.PODPLANE_DEPS_APP_PRIVATE_KEY }}
           owner: podplane
           repositories: deps
+          # Dispatching a workflow needs only this
+          permission-actions: write
 
       - name: Trigger deps sync
         env:
