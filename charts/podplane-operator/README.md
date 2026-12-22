@@ -225,7 +225,7 @@ Common values:
 | `podplane.operator.config.secrets.keyRotation` | Operator public-key rotation interval. |
 | `podplane.operator.config.secrets.allowSyncToKubernetesSecrets` | Allows `syncToKubernetesSecrets` when namespaces opt in. |
 | `podplane.operator.config.secrets.defaultProvider` | Default external backend; also used for operator-owned ingress certificate state unless overridden. |
-| `podplane.operator.config.secrets.providers` | Non-sensitive provider config map. Each provider may set `keyPrefix`; it defaults to `cluster.id` when omitted. |
+| `podplane.operator.config.secrets.providers` | Non-sensitive provider config map. Field names are camelCase here and snake_case in the operator config. Each provider may set `keyPrefix`; it defaults to `cluster.id` when omitted. AWS Secrets Manager providers (`kind: aws`, `objectType: secretsmanager`) may set `recoveryWindowDays`, from 7 to 30 days; it defaults to 30. |
 | `podplane.operator.config.ingressCertificates` | Apex-keyed ingress certificate configuration. The operator always publishes a self-signed fallback and optionally replaces supported domains through ACME. |
 | `podplane.operator.config.workloadCertificates.trustBundleSync.resources` | Trust-bundle targets (`kind`, `namespace`, `name`, `key`); defaults to empty. |
 | `podplane.operator.config.workloadCertificates.trustBundleSync.createIfMissing` | Create missing targets; defaults to `false`, with a per-resource override. |
